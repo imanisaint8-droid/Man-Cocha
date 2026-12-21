@@ -1,10 +1,11 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
 <head>
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ site.seo.title }}</title>
   <meta name="description" content="{{ site.seo.description }}" />
   <meta name="keywords" content="{{ site.seo.keywords }}" />
+  <meta name="google-site-verification" content="GEsUVtykHYS5eFv1ghDAmfDvhDrNkVaEs72K4KfpGws" />
+
   <!-- Browser Tab & Search Icon (Favicon) -->
   <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}" />
   <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/logo.png') }}" />
@@ -23,29 +24,4 @@
   />
 
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
-
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <!-- Ambient background glow layer -->
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="ambient-orb orb-blue" aria-hidden="true"></div>
-  <div class="ambient-orb orb-red" aria-hidden="true"></div>
-
-  {% include "partials/navbar.html" %}
-
-  <main id="main-content">
-    {% block content %}{% endblock %}
-  </main>
-
-  {% include "partials/footer.html" %}
-
-  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
-<script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    lucide.createIcons();
-  </script>
-</body>
-</body>
-</html>

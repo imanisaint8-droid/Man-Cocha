@@ -1,0 +1,111 @@
+<section class="hero-section" id="home">
+  <div class="container hero-grid">
+    <div class="hero-content reveal">
+      <div class="availability-pill" role="status">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>{{ site.availability }}</span>
+      </div>
+
+      <h1 class="hero-title">
+        Make Your Business Look <span class="text-gradient-gold">BIG.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        {{ hero.subheadline }}
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="{{ hero.primary_cta.href }}" class="btn btn-primary">
+          <span>{{ hero.primary_cta.label }}</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M7 17L17 7M7 7h10v10"/>
+          </svg>
+        </a>
+        <a href="{{ hero.secondary_cta.href }}" class="btn btn-outline">
+          <span>{{ hero.secondary_cta.label }}</span>
+        </a>
+      </div>
+
+      <div class="hero-trust-strip">
+        <div class="trust-chip">
+          <span class="chip-dot blue"></span>
+          <span>Responsive First</span>
+        </div>
+        <div class="trust-chip">
+          <span class="chip-dot red"></span>
+          <span>Clean Code</span>
+        </div>
+        <div class="trust-chip">
+          <span class="chip-dot gold"></span>
+          <span>Built to Convert</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sophisticated Developer Workspace Visual Composition -->
+    <div class="hero-visual reveal" aria-hidden="true">
+      <div class="workspace-stage">
+        <div class="stage-ring"></div>
+
+        <!-- Floating Browser Preview Card -->
+        <div class="dev-window">
+          <div class="window-bar">
+            <div class="window-dots">
+              <span class="dot-r"></span>
+              <span class="dot-y"></span>
+              <span class="dot-g"></span>
+            </div>
+            <span class="window-tab">man_cocha/app.py</span>
+            <span class="window-badge">Flask + UI</span>
+          </div>
+
+          <div class="code-body">
+            <pre><code><span class="c-kw">from</span> flask <span class="c-kw">import</span> Flask, render_template
+
+app = Flask(__name__)
+
+<span class="c-dec">@app.route</span>(<span class="c-str">"/"</span>)
+<span class="c-kw">def</span> <span class="c-fn">elevate_brand</span>(client):
+    <span class="c-kw">return</span> render_template(
+        <span class="c-str">"growth.html"</span>,
+        design=<span class="c-str">"Premium"</span>,
+        responsive=<span class="c-bool">True</span>,
+        ready_for_clients=<span class="c-bool">True</span>
+    )</code></pre>
+          </div>
+
+          <div class="window-footer">
+            <span class="status-ok">● Build Ready</span>
+            <span>HTML · CSS · JS · Python</span>
+          </div>
+        </div>
+
+        <!-- Floating Brand Crest Card -->
+        <div class="floating-card card-top">
+          <img
+            src="{{ url_for('static', filename=site.logo_path) }}"
+            alt=""
+            class="floating-logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <span class="floating-logo-fallback" style="display: none;">MC</span>
+          <div>
+            <strong>{{ site.brand_name }}</strong>
+            <span>Digital Craftsmanship</span>
+          </div>
+        </div>
+
+        <!-- Floating Device Preview Badge -->
+        <div class="floating-card card-bottom">
+          <div class="mini-bars">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div>
+            <strong>Mobile &amp; Desktop</strong>
+            <span>Pixel-Clean Execution</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

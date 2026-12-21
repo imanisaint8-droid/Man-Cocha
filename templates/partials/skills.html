@@ -1,0 +1,35 @@
+<section class="section section-alt" id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">TECHNICAL STACK</span>
+      <h2 class="section-title">Tools &amp; Technologies I Build With</h2>
+      <p class="section-lead">
+        A focused, modern toolkit designed for building fast interfaces, reliable backends,
+        and clean workflows—continuously expanding as I grow.
+      </p>
+    </div>
+
+    <div class="skills-grid">
+      {% for group in skills %}
+        <article class="skill-group-card accent-{{ group.accent }} reveal">
+          <div class="skill-group-head">
+            <span class="skill-badge">{{ group.category }}</span>
+            <p>{{ group.subtitle }}</p>
+          </div>
+
+          <ul class="skill-items">
+            {% for item in group["items"] %}
+              <li class="skill-item">
+                <span class="skill-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>{{ item.name }}</strong>
+                  <small>{{ item.role }}</small>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

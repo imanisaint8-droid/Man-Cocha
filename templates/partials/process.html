@@ -1,0 +1,23 @@
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">HOW WE WORK</span>
+      <h2 class="section-title">My Development Process</h2>
+      <p class="section-lead">
+        A clear, collaborative 5-step workflow from your initial idea to a live website.
+      </p>
+    </div>
+
+    <div class="process-timeline">
+      {% for item in process %}
+        <article class="process-step reveal">
+          <div class="step-number">{{ item.step }}</div>
+          <div class="step-content">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

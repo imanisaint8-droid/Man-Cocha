@@ -1,0 +1,24 @@
+<section class="section section-alt" id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">WHAT I OFFER</span>
+      <h2 class="section-title">Services Built to Grow Your Brand</h2>
+      <p class="section-lead">
+        Whether you are launching something new or upgrading an existing online presence,
+        I build websites tailored to your goals.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      {% for service in services %}
+        <article class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <i data-lucide="{{ service.icon }}"></i>
+          </div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

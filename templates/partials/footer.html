@@ -1,0 +1,48 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="brand">
+        <img
+          src="{{ url_for('static', filename=site.logo_path) }}"
+          alt="{{ site.brand_name }} Logo"
+          class="brand-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+        />
+        <span class="brand-fallback" style="display: none;">
+          <span class="brand-monogram">MC</span>
+        </span>
+        <span class="brand-wordmark">
+          <strong>{{ site.brand_name }}</strong>
+          <small>Freelance Web Developer</small>
+        </span>
+      </a>
+      <p>{{ footer.description }}</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Navigation</h4>
+      <ul>
+        {% for link in site.nav_links %}
+          <li><a href="{{ link.href }}">{{ link.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h4>Connect</h4>
+      <ul>
+        {% for social in contact.socials %}
+          <li>
+            <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.name }}</a>
+          </li>
+        {% endfor %}
+        <li><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {{ footer.year }} {{ site.brand_name }}. All rights reserved.</p>
+    <a href="#top" class="back-to-top">Back to top &uarr;</a>
+  </div>
+</footer>

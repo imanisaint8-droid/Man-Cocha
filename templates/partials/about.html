@@ -1,0 +1,143 @@
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <!-- Interactive 3D Photo Card Stack -->
+      <div class="about-media reveal">
+        <div class="stack-wrapper" id="profileStackWrapper">
+          <div
+            class="card-stack-3d"
+            id="profileCardStack"
+            tabindex="0"
+            role="region"
+            aria-label="Interactive 3D developer photo stack. Press or drag the front card to cycle photos."
+          >
+            {% for photo in about.photos %}
+              <figure
+                class="stack-card"
+                data-photo-id="{{ photo.id }}"
+                data-stack-index="{{ loop.index0 }}"
+              >
+                {% if photo.src %}
+                  <img
+                    src="{{ url_for('static', filename=photo.src) }}"
+                    alt="{{ photo.caption }}"
+                    draggable="false"
+                  />
+                {% else %}
+                  <div class="stack-placeholder">
+                    <span class="stack-placeholder-badge">{{ site.brand_short }}</span>
+                    <strong>{{ photo.caption }}</strong>
+                    <small>Tap "+ Add Photos" below to upload your own photos</small>
+                  </div>
+                {% endif %}
+
+                <figcaption class="stack-caption">
+                  <span class="stack-tag">{{ photo.tag }}</span>
+                  <strong>{{ photo.caption }}</strong>
+                </figcaption>
+              </figure>
+            {% endfor %}
+          </div>
+
+          <!-- Stack Controls: Prev / Next, Counter, Auto Toggle, Add Photos -->
+          <div class="stack-controls">
+            <div class="stack-nav-group">
+              <button type="button" class="stack-btn" id="stackPrevBtn" aria-label="Previous photo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span class="stack-counter" id="stackCounter">01 / {{ "%02d"|format(about.photos|length) }}</span>
+              <button type="button" class="stack-btn" id="stackNextBtn" aria-label="Next photo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+
+            <div class="stack-action-group">
+              <button
+                type="button"
+                class="stack-auto-btn"
+                id="stackAutoBtn"
+                aria-pressed="false"
+                title="Automatically swap photos every few seconds"
+              >
+                <span class="auto-dot" aria-hidden="true"></span>
+                <span>Auto</span>
+              </button>
+
+              {% if photo_manager.enabled %}
+                <button type="button" class="stack-add-btn" id="openPhotoManagerBtn">
+                  <span>+ Add Photos</span>
+                </button>
+              {% endif %}
+            </div>
+          </div>
+
+          <p class="stack-hint">Press or fling the front card to send it to the back</p>
+        </div>
+      </div>
+
+      <!-- About Copy -->
+      <div class="about-content reveal">
+        <span class="section-eyebrow">{{ about.eyebrow }}</span>
+        <h2 class="section-title">{{ about.title }}</h2>
+
+        <div class="about-copy">
+          {% for paragraph in about.paragraphs %}
+            <p>{{ paragraph }}</p>
+          {% endfor %}
+        </div>
+
+        <div class="pillars-grid">
+          {% for pillar in about.pillars %}
+            <div class="pillar-card">
+              <h3>{{ pillar.title }}</h3>
+              <p>{{ pillar.desc }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if photo_manager.enabled %}
+    <!-- Custom Photo Upload & Manager Modal -->
+    <div class="photo-modal" id="photoManagerModal" aria-hidden="true" role="dialog" aria-labelledby="photoModalTitle">
+      <div class="photo-modal-backdrop" id="closePhotoModalBackdrop"></div>
+      <div class="photo-modal-panel">
+        <div class="photo-modal-head">
+          <div>
+            <h3 id="photoModalTitle">Customize Your 3D Intro Photos</h3>
+            <p>Upload your own photos and captions to appear in your 3D card stack.</p>
+          </div>
+          <button type="button" class="modal-close-btn" id="closePhotoModalBtn" aria-label="Close photo manager">&times;</button>
+        </div>
+
+        <form id="photoUploadForm" class="photo-upload-form">
+          <label class="dropzone" id="photoDropzone">
+            <input type="file" id="photoFileInput" name="photos" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden />
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <strong>Click or drop photos here</strong>
+            <small id="selectedFilesText">PNG, JPG, WEBP or GIF (multiple allowed)</small>
+          </label>
+
+          <div class="form-group">
+            <label for="photoCaptionInput">Caption for uploaded photo(s) (optional)</label>
+            <input type="text" id="photoCaptionInput" name="caption" placeholder="e.g. Man Cocha — Building Digital Solutions" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="uploadPhotosBtn">
+            Upload to 3D Stack
+          </button>
+          <p class="form-status" id="photoUploadStatus" role="status"></p>
+        </form>
+
+        <div class="saved-photos-list" id="savedPhotosList">
+          <!-- Populated dynamically by main.js -->
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</section>

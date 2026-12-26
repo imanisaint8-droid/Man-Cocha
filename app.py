@@ -1,3 +1,4 @@
+from flask import Flask, Response, jsonify, render_template, request, url_for
 # app.py
 import json
 import os
@@ -145,7 +146,33 @@ def handle_contact():
         "ok": True,
         "message": f"Asante, {name}! Your message has been received. I'll get back to you shortly.",
     }), 200
+def get_base_url():
+    base = request.url_root.rstrip("/")
+    # Ensures https:// is used on Render behind its proxy
+    if request.headers.get("X-Forwarded-Proto") == "https" and base.startswith("http://"):
+        base = "https://" + base[len("http://"):]
+    return base
 
+
+@app.route("/sitemap.xml")
+def sitemap():
+    base_url = get_base_url()
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{base_url}/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>"""
+    return Response(xml, mimetype="application/xml")
+
+
+@app.route("/robots.txt")
+def robots():
+    base_url = get_base_url()
+    txt = f"User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n"
+    return Response(txt, mimetype="text/plain")
 
 if __name__ == "__main__":
     app.run(debug=True)
